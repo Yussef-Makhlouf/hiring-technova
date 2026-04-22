@@ -9,12 +9,19 @@
   </head>
   <body>
 
+<div class="lang-bar">
+  <span class="lang-label" id="lang-lbl">Language:</span>
+  <div class="toggle-wrap">
+    <button id="btn-en" class="lang-option active" onclick="setLang('en')">EN</button>
+    <button id="btn-ar" class="lang-option ar-btn" onclick="setLang('ar')">عربي</button>
+  </div>
+</div>
 
 <div class="wrap">
   <h2 class="sr-only">Technova hiring posts for 13 AI expert roles</h2>
   <div class="header">
-    <h2>Technova — Hiring posts</h2>
-    <p>13 roles · LinkedIn-ready · Click a role or browse with arrows</p>
+    <h2 id="brand-name">Technova — Hiring posts</h2>
+    <p id="brand-sub">13 roles · LinkedIn-ready · Click a role or browse with arrows</p>
   </div>
 
   <div class="tabs" id="tabs"></div>
@@ -22,16 +29,18 @@
 </div>
 
 <script>
-const posts = [
+const data = [
   {
-    badge: "AI Strategy",
-    title: "AI Strategy Consultant",
-    dept: "Strategy & Advisory",
-    body: `We're Hiring — AI Strategy Consultant @ Technova
+    badge_en:"AI Strategy", badge_ar:"استراتيجية الذكاء الاصطناعي",
+    dept_en:"Strategy & Advisory", dept_ar:"الاستراتيجية والاستشارات",
+    title_en:"AI Strategy Consultant",
+    title_ar:"AI Strategy Consultant — مستشار استراتيجية",
+    exp:"5+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — AI Strategy Consultant @ Technova
 
 At Technova for AI Services, we help organizations across the Gulf and MENA region unlock the full power of Artificial Intelligence — not as a trend, but as a core business driver.
 
-We're looking for an AI Strategy Consultant who can bridge the gap between visionary thinking and real-world execution.
+We're looking for an AI Strategy Consultant who bridges the gap between visionary thinking and real-world execution.
 
 What you'll do:
 → Design AI roadmaps aligned to business objectives for enterprise clients
@@ -41,92 +50,170 @@ What you'll do:
 → Collaborate cross-functionally with data, engineering, and product teams
 
 What you bring:
-- 5+ years of experience in management consulting, digital transformation, or AI advisory
-- Strong understanding of AI/ML capabilities, limitations, and business applications
-- Experience delivering AI strategy engagements for large enterprises or government entities
-- Excellent communication skills in Arabic and English
-- Gulf-market experience is a strong plus
+✔ 5+ years in management consulting, digital transformation, or AI advisory
+✔ Strong understanding of AI/ML capabilities and business applications
+✔ Experience delivering AI strategy engagements for large enterprises or government
+✔ Excellent communication in Arabic and English
+✔ Gulf-market experience is a strong plus
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
 Ready to shape the AI future of the region?
-Send your CV and portfolio to: careers@technova.ai
-Or message us directly.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #AIStrategy #ArtificialIntelligence #Technova #AIConsulting #GulfJobs`
+#WeAreHiring #AIStrategy #Technova #GulfJobs`,
+    ar:` نحن نوظّف — AI Strategy Consultant @ Technova
+
+في تكنوفا لخدمات الذكاء الاصطناعي، نُمكّن المنظمات في منطقة الخليج من توظيف الذكاء الاصطناعي بوصفه محركًا جوهريًا للنمو، لا مجرد توجه تقني عابر.
+
+نبحث عن AI Strategy Consultant يجمع بين العمق الاستراتيجي والقدرة على التنفيذ الفعلي على أرض الواقع.
+
+المهام الرئيسية:
+← بناء خرائط طريق مخصصة لتبني الذكاء الاصطناعي متوافقة مع أهداف العملاء المؤسسية
+← إجراء تقييمات جاهزية الذكاء الاصطناعي شاملةً العمليات والبيانات والثقافة التنظيمية
+← تحديد مؤشرات الأداء وأطر العائد على الاستثمار ونماذج الحوكمة
+← تقديم توصيات على المستوى التنفيذي بوضوح وثقة
+← التعاون مع فرق البيانات والهندسة والمنتجات
+
+المؤهلات المطلوبة:
+✔ +٥ سنوات في الاستشارات الإدارية أو التحول الرقمي أو استشارات الذكاء الاصطناعي
+✔ فهم عميق لإمكانيات الذكاء الاصطناعي وتطبيقاته التجارية
+✔ تجربة في تقديم مشاركات استراتيجية لمؤسسات كبرى أو جهات حكومية
+✔ مهارات تواصل ممتازة بالعربية والإنجليزية
+✔ خبرة في السوق الخليجي ميزة إضافية قوية
+
+ أبوظبي دوام كامل
+
+هل أنت مستعد لرسم مستقبل الذكاء الاصطناعي في المنطقة؟
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #استراتيجية_الذكاء_الاصطناعي #تكنوفا #وظائف_الخليج`
   },
   {
-    badge: "AI Pipeline",
-    title: "AI Pipeline Architect",
-    dept: "AI Infrastructure & Oversight",
-    body: `We're Hiring — AI Pipeline Architect @ Technova
+    badge_en:"ML Infrastructure", badge_ar:"البنية التحتية لتعلم الآلة",
+    dept_en:"AI Infrastructure & Oversight", dept_ar:"البنية التحتية والإشراف",
+    title_en:"AI Pipeline Architect",
+    title_ar:"AI Pipeline Architect — مهندس بنية مسارات الذكاء الاصطناعي",
+    exp:"5+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / بُعد",
+    en:` We're Hiring — AI Pipeline Architect @ Technova
 
 Technova for AI Services is scaling its infrastructure team to deliver production-grade AI systems for enterprise clients across the Gulf.
 
 We need an AI Pipeline Architect who can design, build, and oversee end-to-end machine learning pipelines — from raw data to deployed model.
 
 What you'll do:
-→ Architect scalable ML pipelines for data ingestion, preprocessing, training, and inference
-→ Define and enforce model lifecycle management standards (MLOps)
+→ Architect scalable ML pipelines: ingestion, preprocessing, training, and inference
+→ Define and enforce model lifecycle management (MLOps)
 → Oversee model monitoring, drift detection, retraining triggers, and rollback protocols
-→ Collaborate with data engineers, ML scientists, and DevOps to align infrastructure with model needs
-→ Evaluate and integrate tools: Kubeflow, MLflow, Airflow, Ray, Vertex AI, Azure ML
+→ Collaborate with data engineers, ML scientists, and DevOps
+→ Evaluate and integrate: Kubeflow, MLflow, Airflow, Ray, Vertex AI, Azure ML
 
 What you bring:
-- 5+ years in ML engineering or data engineering with pipeline ownership
-- Deep expertise in MLOps, CI/CD for ML, and cloud platforms (AWS / Azure / GCP)
-- Proficiency in Python, Spark, Docker, Kubernetes
-- Experience with real-time and batch inference systems
-- Strong documentation and architectural thinking
+✔ 5+ years in ML or data engineering with pipeline ownership
+✔ Deep expertise in MLOps, CI/CD for ML, cloud platforms (AWS / Azure / GCP)
+✔ Proficiency in Python, Spark, Docker, Kubernetes
+✔ Experience with real-time and batch inference systems
+✔ Strong documentation and architectural thinking
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
 Build the backbone of AI production systems.
-Apply: careers@technova.ai
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #MLOps #AIPipeline #DataEngineering #Technova #MachineLearning`
+#WeAreHiring #MLOps #AIPipeline #Technova`,
+    ar:` نحن نوظّف — AI Pipeline Architect @ Technova
+
+تُوسّع تكنوفا فريق بنيتها التحتية لتقديم أنظمة ذكاء اصطناعي جاهزة للإنتاج لعملاء المؤسسات في الخليج.
+
+نحتاج AI Pipeline Architect قادرًا على تصميم وبناء والإشراف على مسارات تعلم الآلة من البداية إلى النشر الكامل.
+
+المهام الرئيسية:
+← تصميم مسارات ML قابلة للتوسع: استيعاب البيانات، المعالجة، التدريب، والاستدلال
+← تطبيق معايير إدارة دورة حياة النموذج (MLOps)
+← مراقبة النماذج واكتشاف الانحراف وبروتوكولات إعادة التدريب
+← التعاون مع مهندسي البيانات وفرق DevOps
+← تقييم ودمج: Kubeflow وMLflow وAirflow وRay وVertex AI وAzure ML
+
+المؤهلات المطلوبة:
+✔ +٥ سنوات في هندسة تعلم الآلة أو البيانات مع ملكية المسارات
+✔ خبرة عميقة في MLOps وCI/CD للذكاء الاصطناعي والمنصات السحابية
+✔ إتقان Python وSpark وDocker وKubernetes
+✔ تجربة في أنظمة الاستدلال الفوري والدفعي
+
+ أبوظبي  دوام كامل
+
+ابنِ العمود الفقري لأنظمة الذكاء الاصطناعي الإنتاجية.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #MLOps #تكنوفا`
   },
   {
-    badge: "Data & Models",
-    title: "Senior AI/ML Engineer — Data & Model Development",
-    dept: "Data Science & Model Engineering",
-    body: `We're Hiring — Senior AI/ML Engineer @ Technova
+    badge_en:"ML Engineering", badge_ar:"هندسة تعلم الآلة",
+    dept_en:"Data Science & Model Engineering", dept_ar:"علم البيانات وهندسة النماذج",
+    title_en:"Senior AI/ML Engineer — Data & Models",
+    title_ar:"Senior AI/ML Engineer — هندسة البيانات والنماذج",
+    exp:"4+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — Senior AI/ML Engineer @ Technova
 
-Technova for AI Services is building intelligent solutions that transform how businesses operate. Our model development team sits at the heart of everything we deliver.
+Technova builds intelligent solutions that transform how businesses operate. Our model development team sits at the heart of everything we deliver.
 
-We're looking for a Senior AI/ML Engineer to own the full lifecycle of model development — from dataset curation to production-ready deployment.
+We're looking for a Senior AI/ML Engineer to own the full model lifecycle — from dataset curation to production-ready deployment.
 
 What you'll do:
 → Collect, clean, and engineer features from structured and unstructured datasets
-→ Design, train, evaluate, and fine-tune machine learning and deep learning models
-→ Develop custom models for NLP, computer vision, time-series, and classification tasks
-→ Lead experimentation frameworks and model performance benchmarking
-→ Document model cards, data pipelines, and evaluation protocols for clients
+→ Design, train, evaluate, and fine-tune ML and deep learning models
+→ Develop custom models for NLP, computer vision, time-series, and classification
+→ Lead experimentation frameworks and performance benchmarking
+→ Document model cards, data pipelines, and evaluation protocols
 
 What you bring:
-- 4+ years building and shipping ML models in production
-- Proficiency in Python, TensorFlow, PyTorch, Scikit-learn, Hugging Face
-- Experience with supervised, unsupervised, and self-supervised learning
-- Strong background in data quality, labeling pipelines, and feature stores
-- Ability to communicate technical findings to non-technical stakeholders
+✔ 4+ years building and shipping ML models in production
+✔ Python, TensorFlow, PyTorch, Scikit-learn, Hugging Face
+✔ Supervised, unsupervised, and self-supervised learning
+✔ Strong background in data quality, labeling pipelines, and feature stores
+✔ Ability to communicate technical findings to non-technical stakeholders
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
 Turn data into intelligence. Join Technova.
-Apply: careers@technova.ai
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #MachineLearning #DataScience #AIEngineering #Technova #DeepLearning`
+#WeAreHiring #MachineLearning #DataScience #Technova`,
+    ar:` نحن نوظّف — Senior AI/ML Engineer @ Technova
+
+تبني تكنوفا حلولاً ذكية تُحوّل طريقة عمل المؤسسات. فريق تطوير النماذج لدينا هو قلب كل ما نقدمه.
+
+نبحث عن Senior AI/ML Engineer يتملّك دورة حياة النموذج بالكامل — من تنظيم البيانات إلى النشر في بيئة الإنتاج.
+
+المهام الرئيسية:
+← جمع البيانات وتنظيفها واستخلاص الميزات من مصادر منظمة وغير منظمة
+← تصميم وتدريب وتقييم وضبط نماذج ML والتعلم العميق
+← تطوير نماذج مخصصة لـ NLP والرؤية الحاسوبية والسلاسل الزمنية
+← قيادة أطر التجريب وقياس أداء النماذج
+← توثيق بطاقات النماذج ومسارات البيانات وبروتوكولات التقييم
+
+المؤهلات المطلوبة:
+✔ +٤ سنوات في بناء نماذج ML ونشرها في الإنتاج
+✔ Python وTensorFlow وPyTorch وScikit-learn وHugging Face
+✔ خبرة في التعلم الخاضع وغير الخاضع للإشراف والتعلم الذاتي
+✔ خلفية قوية في جودة البيانات ومسارات التسمية
+
+ أبوظبي  دوام كامل
+
+حوّل البيانات إلى ذكاء. انضم إلى تكنوفا.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #تعلم_الآلة #علم_البيانات #تكنوفا`
   },
   {
-    badge: "Applied AI",
-    title: "Applied AI Engineer",
-    dept: "Solutions Engineering",
-    body: `We're Hiring — Applied AI Engineer @ Technova
+    badge_en:"Applied AI", badge_ar:"الذكاء الاصطناعي التطبيقي",
+    dept_en:"Solutions Engineering", dept_ar:"هندسة الحلول",
+    title_en:"Applied AI Engineer",
+    title_ar:"Applied AI Engineer — مهندس تطبيقات الذكاء الاصطناعي",
+    exp:"3+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — Applied AI Engineer @ Technova
 
-At Technova for AI Services, we don't just research AI — we deploy it. Our Applied AI team translates cutting-edge research into live, impactful solutions for Gulf-region enterprises.
+At Technova, we don't just research AI — we deploy it. Our Applied AI team translates cutting-edge research into live, impactful solutions for Gulf-region enterprises.
 
 We're hiring an Applied AI Engineer to design and implement AI-powered features directly into client products and workflows.
 
@@ -134,312 +221,571 @@ What you'll do:
 → Integrate AI/ML models into client applications, APIs, and business processes
 → Build intelligent automation workflows using LLMs, RAG systems, and task agents
 → Develop proof-of-concepts and iterate toward scalable production deployments
-→ Work closely with clients to understand use cases and translate them into AI features
-→ Optimize inference performance, latency, and cost for deployed AI systems
+→ Work closely with clients to translate use cases into AI features
+→ Optimize inference performance, latency, and cost
 
 What you bring:
-- 3+ years in software engineering or ML with production AI deployment experience
-- Strong skills in Python, REST APIs, and cloud services
-- Experience with LLM APIs (OpenAI, Anthropic, Gemini, Mistral), vector databases, and embedding models
-- Ability to prototype fast and think in systems
-- Communication skills to work across technical and non-technical teams
+✔ 3+ years in software engineering or ML with production AI deployment
+✔ Strong skills in Python, REST APIs, and cloud services
+✔ Experience with LLM APIs (OpenAI, Anthropic, Gemini, Mistral), vector databases
+✔ Ability to prototype fast and think in systems
+✔ Communication skills across technical and non-technical teams
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Build AI that actually ships. Apply: careers@technova.ai
+Build AI that actually ships.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #AppliedAI #AIEngineering #LLM #Technova #SoftwareEngineer`
+#WeAreHiring #AppliedAI #LLM #Technova`,
+    ar:` نحن نوظّف — Applied AI Engineer @ Technova
+
+في تكنوفا، لا نكتفي بالبحث في الذكاء الاصطناعي — بل ننشره. يترجم فريق Applied AI لدينا أحدث الأبحاث إلى حلول حية وفعّالة لمؤسسات الخليج.
+
+نبحث عن Applied AI Engineer لتصميم وتنفيذ ميزات الذكاء الاصطناعي مباشرةً في منتجات العملاء وسير عملهم.
+
+المهام الرئيسية:
+← دمج نماذج الذكاء الاصطناعي في تطبيقات العملاء وواجهات برمجة التطبيقات
+← بناء سير عمل أتمتة ذكية باستخدام LLMs وأنظمة RAG ووكلاء المهام
+← تطوير نماذج أولية والتطوير التدريجي نحو نشر إنتاجي قابل للتوسع
+← العمل وثيقًا مع العملاء لترجمة متطلباتهم إلى حلول ذكاء اصطناعي
+← تحسين أداء الاستدلال وزمن الاستجابة والتكلفة
+
+المؤهلات المطلوبة:
+✔ +٣ سنوات في هندسة البرمجيات أو تعلم الآلة مع تجربة نشر إنتاجي
+✔ Python وREST APIs والخدمات السحابية
+✔ خبرة في واجهات LLM APIs وقواعد البيانات المتجهية
+✔ قدرة على النمذجة السريعة والتفكير المنظومي
+
+ أبوظبي  دوام كامل
+
+ابنِ ذكاءً اصطناعيًا يصل إلى الإنتاج فعلًا.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #الذكاء_الاصطناعي_التطبيقي #تكنوفا`
   },
   {
-    badge: "Generative AI",
-    title: "Generative & Multi-Modal AI Engineer",
-    dept: "Generative AI Division",
-    body: `We're Hiring — Generative & Multi-Modal AI Engineer @ Technova
+    badge_en:"Generative AI", badge_ar:"الذكاء الاصطناعي التوليدي",
+    dept_en:"Generative AI Division", dept_ar:"قسم الذكاء الاصطناعي التوليدي",
+    title_en:"Generative & Multi-Modal AI Engineer",
+    title_ar:"Generative & Multi-Modal AI Engineer — هندسة الأنظمة التوليدية",
+    exp:"3+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — Generative & Multi-Modal AI Engineer @ Technova
 
-Technova for AI Services is on the frontier of generative intelligence — building systems that create, synthesize, and reason across text, image, audio, and video.
-
-We're looking for a Generative & Multi-Modal AI Engineer to push what's possible with foundation models and multi-modal architectures.
+Technova is on the frontier of generative intelligence — building systems that create, synthesize, and reason across text, image, audio, and video.
 
 What you'll do:
-→ Design and implement pipelines using large language models (LLMs) and vision-language models (VLMs)
-→ Build multi-modal systems that process and generate across text, images, video, and audio
-→ Fine-tune and align foundation models for client-specific domains and Arabic language contexts
-→ Evaluate generation quality using automated and human-in-the-loop feedback systems
-→ Stay current with state-of-the-art research and apply findings to production systems
+→ Design pipelines using LLMs and vision-language models (VLMs)
+→ Build multi-modal systems across text, images, video, and audio
+→ Fine-tune and align foundation models for client-specific domains and Arabic language
+→ Evaluate generation quality using automated and human-in-the-loop feedback
+→ Apply state-of-the-art research to production systems
 
 What you bring:
-- 3+ years working with generative models (GPT, DALL-E, Stable Diffusion, Gemini, LLaMA, etc.)
-- Deep understanding of transformer architectures, diffusion models, and attention mechanisms
-- Experience with RLHF, prompt engineering, LoRA, and model quantization
-- Python expertise with Hugging Face, LangChain, LlamaIndex
-- Research mindset paired with engineering discipline
+✔ 3+ years with generative models (GPT, DALL-E, Stable Diffusion, Gemini, LLaMA)
+✔ Deep understanding of transformer architectures and diffusion models
+✔ Experience with RLHF, prompt engineering, LoRA, and model quantization
+✔ Python with Hugging Face, LangChain, LlamaIndex
+✔ Research mindset paired with engineering discipline
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Generate the future. Apply: careers@technova.ai
+Generate the future.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #GenerativeAI #MultiModalAI #LLM #Technova #AIResearch`
+#WeAreHiring #GenerativeAI #LLM #Technova`,
+    ar:` نحن نوظّف — Generative & Multi-Modal AI Engineer @ Technova
+
+تكنوفا في طليعة الذكاء التوليدي — تبني أنظمة تُنشئ وتُركّب وتستدل عبر النصوص والصور والصوت والفيديو.
+
+المهام الرئيسية:
+← تصميم مسارات باستخدام LLMs ونماذج الرؤية-اللغة (VLMs)
+← بناء أنظمة متعددة الوسائط عبر النصوص والصور والفيديو والصوت
+← ضبط نماذج الأساس وتوافقها لتخصصات العملاء والسياق اللغوي العربي
+← تقييم جودة التوليد بأنظمة التغذية الراجعة الآلية والبشرية
+← تطبيق أحدث الأبحاث على الأنظمة الإنتاجية
+
+المؤهلات المطلوبة:
+✔ +٣ سنوات مع نماذج توليدية: GPT وDALL-E وStable Diffusion وGemini وLLaMA
+✔ فهم عميق لبنى المحوّلات (Transformers) ونماذج الانتشار
+✔ خبرة في RLHF وهندسة التلقينات وLoRA وتكميم النماذج
+✔ Python مع Hugging Face وLangChain وLlamaIndex
+
+ أبوظبي  دوام كامل
+
+أنتِج المستقبل.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #الذكاء_الاصطناعي_التوليدي #تكنوفا`
   },
   {
-    badge: "Innovation",
-    title: "AI Innovation Lab Lead",
-    dept: "Innovation Labs",
-    body: `We're Hiring — AI Innovation Lab Lead @ Technova
+    badge_en:"Innovation Lab", badge_ar:"مختبر الابتكار",
+    dept_en:"Innovation Labs", dept_ar:"مختبرات الابتكار",
+    title_en:"AI Innovation Lab Lead",
+    title_ar:"AI Innovation Lab Lead — قائد مختبر الابتكار",
+    exp:"7+", loc_en:"Onsite Abu Dhabi", loc_ar:" أبوظبي",
+    en:` We're Hiring — AI Innovation Lab Lead @ Technova
 
-Technova for AI Services runs an internal Innovation Lab — a dedicated space for exploring emerging AI technologies, validating new use cases, and building the solutions of tomorrow.
+Technova runs an internal Innovation Lab — a dedicated space for exploring emerging AI technologies, validating new use cases, and building the solutions of tomorrow.
 
 We're looking for an AI Innovation Lab Lead to direct this team and turn bold ideas into demonstrable prototypes.
 
 What you'll do:
-→ Define the innovation agenda: identify high-potential AI use cases aligned with client verticals
+→ Define the innovation agenda aligned with client verticals
 → Lead a multidisciplinary team of researchers, engineers, and designers
 → Oversee rapid prototyping sprints and hypothesis-driven experimentation
-→ Translate lab outputs into business cases, demos, and roadmap-ready features
-→ Build partnerships with academic institutions, AI labs, and technology vendors
+→ Translate lab outputs into business cases and roadmap-ready features
+→ Build partnerships with academic institutions and AI labs
 
 What you bring:
-- 7+ years in AI, product, or R&D leadership roles
-- Track record of taking AI concepts from idea to funded initiative
-- Broad knowledge across AI domains: NLP, vision, robotics, simulation, etc.
-- Entrepreneurial mindset with strong executive communication skills
-- Experience presenting to C-suite and board-level stakeholders
+✔ 7+ years in AI, product, or R&D leadership
+✔ Track record of taking AI concepts from idea to funded initiative
+✔ Broad knowledge: NLP, vision, robotics, simulation
+✔ Entrepreneurial mindset with strong executive communication
+✔ Experience presenting to C-suite and board-level stakeholders
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time | Senior Leadership
+onsite Abu Dhabi   Full-time | Senior Leadership
 
-Lead where curiosity becomes product. Apply: careers@technova.ai
+Lead where curiosity becomes product.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #InnovationLab #AILeadership #Technova #FutureOfAI #ResearchAndDevelopment`
+#WeAreHiring #InnovationLab #AILeadership #Technova`,
+    ar:` نحن نوظّف — AI Innovation Lab Lead @ Technova
+
+تُشغّل تكنوفا مختبر ابتكار داخليًا — فضاءً مخصصًا لاستكشاف تقنيات الذكاء الاصطناعي الناشئة والتحقق من حالات الاستخدام الجديدة وبناء حلول المستقبل.
+
+نبحث عن AI Innovation Lab Lead لقيادة هذا الفريق وتحويل الأفكار الجريئة إلى نماذج أولية قابلة للإثبات.
+
+المهام الرئيسية:
+← تحديد أجندة الابتكار وتحديد حالات استخدام الذكاء الاصطناعي عالية الأثر
+← قيادة فريق متعدد التخصصات من الباحثين والمهندسين والمصممين
+← الإشراف على سبرينتات النمذجة السريعة والتجريب القائم على الفرضيات
+← ترجمة مخرجات المختبر إلى حالات أعمال وخرائط طريق قابلة للتنفيذ
+← بناء شراكات مع الجامعات ومختبرات الذكاء الاصطناعي
+
+المؤهلات المطلوبة:
+✔ +٧ سنوات في أدوار قيادية في الذكاء الاصطناعي أو البحث والتطوير
+✔ سجل موثّق في تحويل أفكار الذكاء الاصطناعي إلى مبادرات ممولة
+✔ معرفة شاملة: NLP والرؤية الحاسوبية والروبوتات والمحاكاة
+✔ عقلية ريادية مع مهارات تواصل تنفيذية قوية
+✔ خبرة في التقديم لمجلس الإدارة والمستوى C
+
+ أبوظبي   دوام كامل | قيادة عليا
+
+قُدْ حيث يتحوّل الفضول إلى منتج.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #مختبر_الابتكار #قيادة_الذكاء_الاصطناعي #تكنوفا`
   },
   {
-    badge: "Training",
-    title: "AI Executive Training Specialist",
-    dept: "Learning & Development",
-    body: `We're Hiring — AI Executive Training Specialist @ Technova
+    badge_en:"Executive Training", badge_ar:"التدريب التنفيذي",
+    dept_en:"Learning & Development", dept_ar:"التعلم والتطوير",
+    title_en:"AI Executive Training Specialist",
+    title_ar:"AI Executive Training Specialist — أخصائي التدريب التنفيذي",
+    exp:"5+", loc_en:"Onsite Abu Dhabi / On-site", loc_ar:" أبوظبي / موقع العميل",
+    en:` We're Hiring — AI Executive Training Specialist @ Technova
 
-One of the biggest barriers to AI adoption isn't technology — it's understanding. Technova for AI Services delivers executive-level AI education programs that give leadership teams the knowledge to lead AI transformation with confidence.
-
-We're hiring an AI Executive Training Specialist to design and deliver world-class AI literacy programs.
+The biggest barrier to AI adoption isn't technology — it's understanding. Technova delivers executive-level AI education programs that give leadership teams the knowledge to lead AI transformation with confidence.
 
 What you'll do:
 → Design tailored AI training curricula for C-suite, department heads, and board members
 → Deliver workshops, bootcamps, and keynotes on AI strategy, ethics, and applied tools
-→ Translate complex AI concepts into accessible, actionable language for non-technical leaders
+→ Translate complex AI concepts into accessible language for non-technical leaders
 → Develop assessment frameworks to measure executive AI capability growth
-→ Stay current with AI developments and update materials to reflect the latest advancements
+→ Stay current with AI developments and update materials continuously
 
 What you bring:
-- 5+ years in executive education, management consulting, or corporate training
-- Deep fluency in AI concepts, trends, and enterprise use cases
-- Outstanding presentation and facilitation skills in Arabic and English
-- Experience designing learning journeys for senior audiences
-- Ability to adapt communication style to diverse executive backgrounds
+✔ 5+ years in executive education, management consulting, or corporate training
+✔ Deep fluency in AI concepts, trends, and enterprise use cases
+✔ Outstanding presentation and facilitation in Arabic and English
+✔ Experience designing learning journeys for senior audiences
+✔ Ability to adapt communication to diverse executive backgrounds
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi / On-site at client facilities   Full-time
 
-Equip leaders to lead AI. Apply: careers@technova.ai
+Equip leaders to lead AI.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #AITraining #ExecutiveEducation #AILiteracy #Technova #LeadershipDevelopment`
+#WeAreHiring #AITraining #ExecutiveEducation #Technova`,
+    ar:` نحن نوظّف — AI Executive Training Specialist @ Technova
+
+أكبر عائق أمام تبني الذكاء الاصطناعي ليس التكنولوجيا — بل الفهم. تقدم تكنوفا برامج تعليمية تنفيذية تمنح فرق القيادة المعرفة اللازمة لقيادة التحول الرقمي بالذكاء الاصطناعي بثقة.
+
+المهام الرئيسية:
+← تصميم مناهج تدريبية مخصصة للمستوى C ورؤساء الأقسام وأعضاء مجلس الإدارة
+← إلقاء ورش عمل ومعسكرات تدريبية وخطابات رئيسية حول استراتيجية وأخلاقيات الذكاء الاصطناعي
+← ترجمة مفاهيم الذكاء الاصطناعي إلى لغة واضحة وقابلة للتطبيق للقادة غير التقنيين
+← تطوير أطر تقييم لقياس نمو الكفاءة التقنية لدى القيادة
+← مواكبة تطورات الذكاء الاصطناعي وتحديث المواد بانتظام
+
+المؤهلات المطلوبة:
+✔ +٥ سنوات في التعليم التنفيذي أو الاستشارات أو التدريب المؤسسي
+✔ إلمام عميق بمفاهيم وتوجهات الذكاء الاصطناعي
+✔ مهارات تقديم وتيسير استثنائية بالعربية والإنجليزية
+✔ تجربة في تصميم مسارات تعلم للجماهير التنفيذية الرفيعة
+
+ أبوظبي / موقع العميل   دوام كامل
+
+جهّز القادة لقيادة الذكاء الاصطناعي.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #التدريب_التنفيذي #تكنوفا`
   },
   {
-    badge: "AI Profiling",
-    title: "AI Profiling, Targeting & Recommendations Engineer",
-    dept: "Personalization & Intelligence",
-    body: `We're Hiring — AI Profiling, Targeting & Recommendations Engineer @ Technova
+    badge_en:"Personalization", badge_ar:"التخصيص الذكي",
+    dept_en:"Personalization & Intelligence", dept_ar:"التخصيص والذكاء",
+    title_en:"AI Profiling, Targeting & Recommendations Engineer",
+    title_ar:"AI Profiling & Recommendations Engineer — هندسة التخصيص والاستهداف",
+    exp:"4+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — AI Profiling, Targeting & Recommendations Engineer @ Technova
 
-Personalization is the most direct path from AI investment to revenue impact. Technova for AI Services builds intelligent profiling and recommendation systems that help Gulf-region enterprises deliver the right experience to the right person at the right time.
-
-We need an AI Profiling, Targeting & Recommendations Engineer to own this mission.
+Personalization is the most direct path from AI investment to revenue impact. Technova builds intelligent profiling and recommendation systems that help Gulf enterprises deliver the right experience to the right person at the right time.
 
 What you'll do:
 → Build user profiling systems using behavioral, demographic, and contextual signals
 → Design and train recommendation engines (collaborative filtering, content-based, hybrid)
-→ Develop targeting models for marketing automation, CRM, and ad tech applications
-→ Engineer real-time scoring systems with low-latency inference requirements
-→ Measure and optimize recommendation quality through A/B testing and funnel analysis
+→ Develop targeting models for marketing automation, CRM, and ad tech
+→ Engineer real-time scoring systems with low-latency inference
+→ Optimize recommendation quality through A/B testing and funnel analysis
 
 What you bring:
-- 4+ years building recommendation or personalization systems in production
-- Expertise in matrix factorization, deep learning-based recommenders, and graph models
-- Experience with feature engineering from clickstream, CRM, and event data
-- Proficiency in Python, Spark, Redis, Kafka for real-time pipelines
-- Strong understanding of privacy-preserving personalization techniques
+✔ 4+ years building recommendation or personalization systems in production
+✔ Expertise in matrix factorization, deep learning recommenders, and graph models
+✔ Experience with clickstream, CRM, and event data feature engineering
+✔ Python, Spark, Redis, Kafka for real-time pipelines
+✔ Strong understanding of privacy-preserving personalization techniques
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Personalize at scale. Apply: careers@technova.ai
+Personalize at scale.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #RecommendationSystems #Personalization #AITargeting #Technova #MachineLearning`
+#WeAreHiring #RecommendationSystems #Personalization #Technova`,
+    ar:` نحن نوظّف — AI Profiling & Recommendations Engineer @ Technova
+
+التخصيص هو أقصر طريق من الاستثمار في الذكاء الاصطناعي إلى أثر الإيرادات الفعلي. تبني تكنوفا أنظمة تعريف وتوصية ذكية تساعد مؤسسات الخليج على تقديم التجربة الصحيحة للشخص المناسب في الوقت الأمثل.
+
+المهام الرئيسية:
+← بناء أنظمة تعريف المستخدمين بالإشارات السلوكية والديموغرافية والسياقية
+← تصميم وتدريب محركات التوصيات (تصفية تعاونية، قائمة على المحتوى، هجينة)
+← تطوير نماذج استهداف لأتمتة التسويق وCRM والإعلانات الرقمية
+← هندسة أنظمة تسجيل فوري بمتطلبات استدلال منخفضة الزمن
+← قياس وتحسين جودة التوصيات من خلال اختبارات A/B
+
+المؤهلات المطلوبة:
+✔ +٤ سنوات في بناء أنظمة التوصيات في بيئات إنتاجية
+✔ خبرة في matrix factorization ونماذج التعلم العميق للتوصيات
+✔ Python وSpark وRedis وKafka للمسارات الفورية
+✔ فهم قوي لتقنيات التخصيص المحافظة على الخصوصية
+
+ أبوظبي  دوام كامل
+
+خصّص على نطاق واسع.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #أنظمة_التوصيات #التخصيص #تكنوفا`
   },
   {
-    badge: "AI Analytics",
-    title: "AI Analytics & Auto-Dispatching Engineer",
-    dept: "Intelligent Operations",
-    body: `We're Hiring — AI Analytics & Auto-Dispatching Engineer @ Technova
+    badge_en:"Intelligent Ops", badge_ar:"العمليات الذكية",
+    dept_en:"Intelligent Operations", dept_ar:"العمليات الذكية",
+    title_en:"AI Analytics & Auto-Dispatching Engineer",
+    title_ar:"AI Analytics & Auto-Dispatching Engineer — هندسة التحليلات والإرسال الآلي",
+    exp:"4+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — AI Analytics & Auto-Dispatching Engineer @ Technova
 
-Technova for AI Services is building intelligent operations systems that analyze data in real time and automatically dispatch decisions, resources, and workflows — eliminating manual bottlenecks for our clients.
-
-We're hiring an AI Analytics & Auto-Dispatching Engineer to build the brain behind automated operations.
+Technova builds intelligent operations systems that analyze data in real time and automatically dispatch decisions, resources, and workflows — eliminating manual bottlenecks for our clients.
 
 What you'll do:
 → Build real-time analytics dashboards and AI-driven operational intelligence systems
 → Develop auto-dispatching engines that assign tasks, routes, or resources based on live conditions
 → Design rule-based and ML-driven decision logic for intelligent workflow automation
 → Integrate with ERP, CRM, logistics, and field-service platforms
-→ Monitor system performance and implement feedback loops for continuous improvement
+→ Monitor system performance and implement feedback loops
 
 What you bring:
-- 4+ years in data engineering, operations research, or intelligent automation
-- Experience with real-time data streaming (Kafka, Flink, Spark Streaming)
-- Background in optimization algorithms, constraint solving, or reinforcement learning
-- Proficiency in Python, SQL, and visualization tools (Power BI, Tableau, or custom dashboards)
-- Understanding of logistics, fleet management, or field operations is a strong plus
+✔ 4+ years in data engineering, operations research, or intelligent automation
+✔ Real-time data streaming: Kafka, Flink, Spark Streaming
+✔ Background in optimization algorithms, constraint solving, or reinforcement learning
+✔ Python, SQL, and visualization tools (Power BI, Tableau, or custom)
+✔ Understanding of logistics, fleet management, or field operations is a strong plus
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Automate decisions. Accelerate operations. Apply: careers@technova.ai
+Automate decisions. Accelerate operations.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #AIAnalytics #AutoDispatching #IntelligentAutomation #Technova #OperationsAI`
+#WeAreHiring #AIAnalytics #AutoDispatching #Technova`,
+    ar:` نحن نوظّف — AI Analytics & Auto-Dispatching Engineer @ Technova
+
+تبني تكنوفا أنظمة عمليات ذكية تحلل البيانات في الوقت الفعلي وترسل القرارات والموارد وسير العمل تلقائيًا — للقضاء على الاختناقات اليدوية لعملائنا.
+
+المهام الرئيسية:
+← بناء لوحات تحليل في الوقت الفعلي وأنظمة ذكاء عملياتي
+← تطوير محركات إرسال آلي تُوزّع المهام والمسارات والموارد بناءً على الظروف الحية
+← تصميم منطق قرار قائم على القواعد والذكاء الاصطناعي لأتمتة سير العمل
+← التكامل مع منصات ERP وCRM والخدمات الميدانية
+← مراقبة أداء النظام وتطبيق حلقات التحسين المستمر
+
+المؤهلات المطلوبة:
+✔ +٤ سنوات في هندسة البيانات أو بحوث العمليات أو الأتمتة الذكية
+✔ بث البيانات الفوري: Kafka وFlink وSpark Streaming
+✔ خلفية في خوارزميات التحسين أو التعلم المعزز
+✔ Python وSQL وأدوات التصور (Power BI أو Tableau أو مخصصة)
+
+ أبوظبي  دوام كامل
+
+أتمت القرارات. سرّع العمليات.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #التحليلات_الذكية #الأتمتة #تكنوفا`
   },
   {
-    badge: "Multimedia AI",
-    title: "AI Multimedia Production Specialist",
-    dept: "AI-Generated Content & Media",
-    body: `We're Hiring — AI Multimedia Production Specialist @ Technova
+    badge_en:"Multimedia AI", badge_ar:"إنتاج الوسائط",
+    dept_en:"AI-Generated Content & Media", dept_ar:"المحتوى والإعلام بالذكاء الاصطناعي",
+    title_en:"AI Multimedia Production Specialist",
+    title_ar:"AI Multimedia Production Specialist — أخصائي إنتاج الوسائط",
+    exp:"3+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:`🎬 We're Hiring — AI Multimedia Production Specialist @ Technova
 
-The future of content is AI-generated. Technova for AI Services delivers end-to-end AI-powered multimedia production — from scripts and visuals to synthetic voices and avatar-driven video.
-
-We're looking for an AI Multimedia Production Specialist to lead and manage this full production pipeline.
+The future of content is AI-generated. Technova delivers end-to-end AI-powered multimedia production — from scripts and visuals to synthetic voices and avatar-driven video.
 
 What you'll do:
 → Oversee end-to-end AI content production: scripting, image generation, video synthesis, voiceover
-→ Coordinate tools across the generative stack: Midjourney, Runway, ElevenLabs, HeyGen, Sora, etc.
+→ Coordinate tools across the generative stack: Midjourney, Runway, ElevenLabs, HeyGen, Sora
 → Develop client-specific content pipelines for marketing, training, and communications
 → Maintain quality standards for AI-generated multimedia assets
 → Train internal teams and clients on AI production workflows
 
 What you bring:
-- 3+ years in video production, creative direction, or digital content — with hands-on generative AI experience
-- Deep familiarity with AI image, video, and audio generation tools
-- Strong aesthetic sensibility and ability to direct AI outputs toward brand-consistent results
-- Project management skills to coordinate multi-tool, multi-stakeholder production pipelines
-- Arabic content production experience is a strong advantage
+✔ 3+ years in video production, creative direction, or digital content with hands-on generative AI
+✔ Deep familiarity with AI image, video, and audio generation tools
+✔ Strong aesthetic sensibility and ability to direct AI outputs toward brand-consistent results
+✔ Project management skills for multi-tool, multi-stakeholder pipelines
+✔ Arabic content production experience is a strong advantage
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Produce the future of content. Apply: careers@technova.ai
+Produce the future of content.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #AIContent #GenerativeAI #MultimediaProduction #Technova #VideoAI`
+#WeAreHiring #AIContent #MultimediaProduction #Technova`,
+    ar:`🎬 نحن نوظّف — AI Multimedia Production Specialist @ Technova
+
+مستقبل المحتوى مُنتج بالذكاء الاصطناعي. تقدم تكنوفا إنتاج وسائط متعددة شاملًا ومدعومًا بالذكاء الاصطناعي — من السكريبتات والمرئيات إلى الأصوات التركيبية وفيديوهات الأفاتار.
+
+المهام الرئيسية:
+← الإشراف على إنتاج المحتوى بالذكاء الاصطناعي: الكتابة، توليد الصور، تركيب الفيديو، التعليق الصوتي
+← تنسيق أدوات المكدس التوليدي: Midjourney وRunway وElevenLabs وHeyGen وSora
+← تطوير مسارات محتوى مخصصة للتسويق والتدريب والاتصالات
+← الحفاظ على معايير الجودة للأصول الإعلامية المُنتجة بالذكاء الاصطناعي
+← تدريب الفرق الداخلية والعملاء على سير عمل الإنتاج
+
+المؤهلات المطلوبة:
+✔ +٣ سنوات في إنتاج الفيديو أو الإخراج الإبداعي مع خبرة عملية في الذكاء الاصطناعي التوليدي
+✔ إلمام عميق بأدوات توليد الصور والفيديو والصوت
+✔ حاسة جمالية قوية وقدرة على توجيه مخرجات الذكاء الاصطناعي نحو هوية العلامة التجارية
+✔ إنتاج محتوى عربي ميزة قوية جدًا
+
+ أبوظبي  دوام كامل
+
+أنتِج مستقبل المحتوى.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #إنتاج_الوسائط #الذكاء_الاصطناعي_التوليدي #تكنوفا`
   },
   {
-    badge: "Digital Twins",
-    title: "AI Avatar & Digital Twin Developer",
-    dept: "AI-Generated Content & Media",
-    body: `We're Hiring — AI Avatar & Digital Twin Developer @ Technova
+    badge_en:"Digital Twins", badge_ar:"التوأم الرقمي",
+    dept_en:"AI-Generated Content & Media", dept_ar:"المحتوى والإعلام بالذكاء الاصطناعي",
+    title_en:"AI Avatar & Digital Twin Developer",
+    title_ar:"AI Avatar & Digital Twin Developer — تطوير الأفاتار والتوأم الرقمي",
+    exp:"3+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:` We're Hiring — AI Avatar & Digital Twin Developer @ Technova
 
-Digital humans and AI-driven twins are redefining how brands communicate, how organizations train employees, and how enterprises simulate operations. Technova for AI Services is at the forefront of this transformation.
-
-We're hiring an AI Avatar & Digital Twin Developer to build photo-realistic, interactive AI-driven personas and digital replicas.
+Digital humans and AI-driven twins are redefining how brands communicate, how organizations train employees, and how enterprises simulate operations. Technova is at the forefront of this transformation.
 
 What you'll do:
-→ Develop AI avatars using platforms such as HeyGen, Synthesia, D-ID, or custom pipelines
-→ Build digital twin systems for physical processes, spaces, or individuals using simulation and AI
-→ Integrate avatars with LLM-powered dialogue systems for interactive, real-time communication
+→ Develop AI avatars using HeyGen, Synthesia, D-ID, or custom pipelines
+→ Build digital twin systems for physical processes, spaces, or individuals
+→ Integrate avatars with LLM-powered dialogue systems for real-time communication
 → Support clients in deploying avatars for training, customer service, and brand representation
 → Continuously evaluate and integrate emerging avatar and synthetic media tools
 
 What you bring:
-- 3+ years in 3D development, digital media, or AI-driven synthetic content
-- Experience with avatar platforms and digital twin technologies
-- Familiarity with real-time rendering engines (Unreal Engine, Unity) is a plus
-- Understanding of LLM integration for dialogue-driven avatars
-- Creative vision paired with strong technical execution
+✔ 3+ years in 3D development, digital media, or AI-driven synthetic content
+✔ Experience with avatar platforms and digital twin technologies
+✔ Familiarity with real-time rendering engines (Unreal Engine, Unity) is a plus
+✔ Understanding of LLM integration for dialogue-driven avatars
+✔ Creative vision paired with strong technical execution
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Build the digital humans of tomorrow. Apply: careers@technova.ai
+Build the digital humans of tomorrow.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #DigitalTwin #AIAvatar #SyntheticMedia #Technova #GenerativeAI`
+#WeAreHiring #DigitalTwin #AIAvatar #Technova`,
+    ar:` نحن نوظّف — AI Avatar & Digital Twin Developer @ Technova
+
+يُعيد البشر الرقميون والتوائم المدفوعة بالذكاء الاصطناعي تعريف طريقة تواصل العلامات التجارية وتدريب الموظفين ومحاكاة العمليات. تكنوفا في طليعة هذا التحول.
+
+المهام الرئيسية:
+← تطوير أفاتارات الذكاء الاصطناعي باستخدام HeyGen وSynthesia وD-ID أو مسارات مخصصة
+← بناء أنظمة التوأم الرقمي للعمليات والمساحات والأفراد
+← دمج الأفاتارات مع أنظمة حوار مدعومة بـ LLMs للتواصل التفاعلي الفوري
+← دعم العملاء في نشر الأفاتارات للتدريب وخدمة العملاء وتمثيل العلامة التجارية
+← تقييم ودمج أدوات الأفاتار والوسائط الاصطناعية الناشئة
+
+المؤهلات المطلوبة:
+✔ +٣ سنوات في التطوير ثلاثي الأبعاد أو الإعلام الرقمي أو المحتوى الاصطناعي
+✔ خبرة في منصات الأفاتار وتقنيات التوأم الرقمي
+✔ إلمام بمحركات العرض الفوري (Unreal Engine، Unity) ميزة إضافية
+✔ فهم لدمج LLMs في الأفاتارات الحوارية
+
+ أبوظبي  دوام كامل
+
+ابنِ البشر الرقميين للغد.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #التوأم_الرقمي #أفاتار_الذكاء_الاصطناعي #تكنوفا`
   },
   {
-    badge: "Speech AI",
-    title: "Speech Synthesis Engineer",
-    dept: "AI Voice & Audio",
-    body: `We're Hiring — Speech Synthesis Engineer @ Technova
+    badge_en:"Voice AI", badge_ar:"الذكاء الاصطناعي الصوتي",
+    dept_en:"AI Voice & Audio", dept_ar:"الصوت والذكاء الاصطناعي الصوتي",
+    title_en:"Speech Synthesis Engineer",
+    title_ar:"Speech Synthesis Engineer — هندسة تركيب الكلام",
+    exp:"3+", loc_en:"Onsite Abu Dhabi / onsite", loc_ar:" أبوظبي / Onsite",
+    en:`We're Hiring — Speech Synthesis Engineer @ Technova
 
-Voice is the most natural human interface — and AI is redefining what's possible with it. Technova for AI Services builds Arabic and multilingual speech synthesis systems for enterprise clients across the Gulf.
-
-We're looking for a Speech Synthesis Engineer to own our voice AI capability.
+Voice is the most natural human interface — and AI is redefining what's possible with it. Technova builds Arabic and multilingual speech synthesis systems for enterprise clients across the Gulf.
 
 What you'll do:
-→ Develop and fine-tune text-to-speech (TTS) systems for Arabic and multilingual use cases
+→ Develop and fine-tune TTS systems for Arabic and multilingual use cases
 → Work with voice cloning, neural TTS models, and prosody control systems
-→ Build voice AI integrations for IVR, virtual assistants, content platforms, and training tools
-→ Evaluate and benchmark voice quality: naturalness, intelligibility, emotional range, and dialect accuracy
+→ Build voice AI integrations for IVR, virtual assistants, and content platforms
+→ Evaluate voice quality: naturalness, intelligibility, emotional range, and dialect accuracy
 → Maintain pipelines for large-scale audio generation and post-processing
 
 What you bring:
-- 3+ years in speech synthesis, audio ML, or voice AI development
-- Experience with TTS frameworks: Coqui TTS, Bark, ElevenLabs API, Azure Neural TTS, or similar
-- Deep understanding of Arabic phonology and dialect variation is highly valued
-- Proficiency in Python, signal processing, and audio feature extraction
-- Knowledge of voice evaluation metrics (MOS, WER, PESQ)
+✔ 3+ years in speech synthesis, audio ML, or voice AI development
+✔ Experience with Coqui TTS, Bark, ElevenLabs API, Azure Neural TTS, or similar
+✔ Deep understanding of Arabic phonology and dialect variation — highly valued
+✔ Python, signal processing, and audio feature extraction
+✔ Knowledge of voice evaluation metrics (MOS, WER, PESQ)
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi Full-time
 
-Give AI a voice. Apply: careers@technova.ai
+Give AI a voice.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #SpeechSynthesis #VoiceAI #TextToSpeech #ArabicAI #Technova`
+#WeAreHiring #SpeechSynthesis #VoiceAI #ArabicAI #Technova`,
+    ar:`نحن نوظّف — Speech Synthesis Engineer @ Technova
+
+الصوت أكثر الواجهات البشرية طبيعية — والذكاء الاصطناعي يُعيد تعريف ما هو ممكن معه. تبني تكنوفا أنظمة تركيب الكلام بالعربية ومتعددة اللغات لعملاء المؤسسات في الخليج.
+
+المهام الرئيسية:
+← تطوير وضبط أنظمة TTS للعربية والاستخدامات متعددة اللغات
+← العمل مع استنساخ الأصوات ونماذج TTS العصبية والتحكم في النبر
+← بناء تكاملات الذكاء الاصطناعي الصوتي للـ IVR والمساعدين الافتراضيين
+← تقييم جودة الصوت: الطبيعية والوضوح والنطاق العاطفي ودقة اللهجة
+← صون مسارات توليد الصوت الضخم ومعالجته
+
+المؤهلات المطلوبة:
+✔ +٣ سنوات في تركيب الكلام أو تعلم الآلة الصوتي
+✔ خبرة في Coqui TTS وBark وElevenLabs API وAzure Neural TTS
+✔ فهم عميق لعلم أصوات العربية وتنوع اللهجات — قيمة عالية جدًا
+✔ Python ومعالجة الإشارات واستخلاص الميزات الصوتية
+✔ معرفة بمقاييس تقييم الصوت: MOS وWER وPESQ
+
+ أبوظبي  دوام كامل
+
+امنح الذكاء الاصطناعي صوتًا.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #تركيب_الكلام #الذكاء_الاصطناعي_الصوتي #تكنوفا`
   },
   {
-    badge: "Cybersecurity",
-    title: "AI Cybersecurity Specialist",
-    dept: "Security & Risk",
-    body: `We're Hiring — AI Cybersecurity Specialist @ Technova
+    badge_en:"AI Security", badge_ar:"أمن الذكاء الاصطناعي",
+    dept_en:"Security & Risk", dept_ar:"الأمن وإدارة المخاطر",
+    title_en:"AI Cybersecurity Specialist",
+    title_ar:"AI Cybersecurity Specialist — أخصائي الأمن السيبراني",
+    exp:"5+", loc_en:"Onsite Abu Dhabi", loc_ar:" أبوظبي",
+    en:` We're Hiring — AI Cybersecurity Specialist @ Technova
 
-As AI systems grow more capable and more embedded in critical infrastructure, the attack surface grows with them. Technova for AI Services is building a dedicated cybersecurity practice to protect AI deployments — and use AI to power the next generation of threat detection.
-
-We're hiring an AI Cybersecurity Specialist to lead this mission.
+As AI systems grow more capable and more embedded in critical infrastructure, the attack surface grows with them. Technova is building a dedicated cybersecurity practice to protect AI deployments — and use AI to power next-generation threat detection.
 
 What you'll do:
-→ Assess security risks in AI systems: model poisoning, adversarial attacks, data leakage, and prompt injection
+→ Assess security risks in AI systems: model poisoning, adversarial attacks, data leakage, prompt injection
 → Design and implement security frameworks for AI pipelines, APIs, and model deployments
 → Develop AI-powered threat detection, anomaly detection, and automated response systems
-→ Conduct penetration testing and red-teaming exercises on AI-integrated environments
+→ Conduct penetration testing and red-teaming on AI-integrated environments
 → Advise clients on AI governance, compliance, and responsible deployment standards
 
 What you bring:
-- 5+ years in cybersecurity with exposure to AI/ML systems security
-- Certifications: CISSP, CEH, OSCP, or equivalent
-- Hands-on experience with adversarial ML, model security, and API protection
-- Familiarity with Gulf-region compliance standards (NCA, UAEIAR, NESA)
-- Ability to communicate security risks clearly to executive and technical audiences
+✔ 5+ years in cybersecurity with exposure to AI/ML systems security
+✔ Certifications: CISSP, CEH, OSCP, or equivalent
+✔ Hands-on experience with adversarial ML, model security, and API protection
+✔ Familiarity with Gulf-region compliance standards (NCA, UAEIAR, NESA)
+✔ Ability to communicate security risks to executive and technical audiences
 
-Location: Abu Dhabi (Onsite)
-Type: Full-time
+onsite Abu Dhabi   Full-time
 
-Secure the intelligence. Apply: careers@technova.ai
+Secure the intelligence.
+To apply, send your CV to info@globaltechnova.com or contact us via WhatsApp: +971502717411
 
-#WeAreHiring #AICybersecurity #Cybersecurity #AISecuriy #Technova #InfoSec`
+#WeAreHiring #AICybersecurity #Technova #InfoSec`,
+    ar:` نحن نوظّف — AI Cybersecurity Specialist @ Technova
+
+مع تنامي قدرات أنظمة الذكاء الاصطناعي وتعمق تكاملها في البنية التحتية الحيوية، يتسع معها سطح الهجوم. تبني تكنوفا ممارسة أمن سيبراني متخصصة لحماية منشورات الذكاء الاصطناعي واستخدامه في جيل قادم من الكشف عن التهديدات.
+
+المهام الرئيسية:
+← تقييم مخاطر الأمن في أنظمة الذكاء الاصطناعي: تسميم النماذج والهجمات العدائية وتسرب البيانات وحقن التلقينات
+← تصميم وتطبيق أطر أمنية لمسارات الذكاء الاصطناعي وواجهات برمجة التطبيقات
+← تطوير أنظمة كشف التهديدات واكتشاف الشذوذات والإجابات الآلية بالذكاء الاصطناعي
+← إجراء اختبارات اختراق وتمارين الفريق الأحمر على البيئات المدمجة بالذكاء الاصطناعي
+← إسداء المشورة للعملاء حول حوكمة الذكاء الاصطناعي والامتثال ومعايير النشر المسؤول
+
+المؤهلات المطلوبة:
+✔ +٥ سنوات في الأمن السيبراني مع تعرض لأمن أنظمة الذكاء الاصطناعي
+✔ شهادات: CISSP أو CEH أو OSCP أو ما يعادلها
+✔ خبرة عملية في adversarial ML وأمن النماذج وحماية APIs
+✔ إلمام بمعايير الامتثال الخليجية: NCA وUAEIAR وNESA
+
+ أبوظبي   دوام كامل
+
+أمّن الذكاء.
+للتقديم، أرسل سيرتك الذاتية إلى info@globaltechnova.com أو تواصل معنا عبر الواتساب: +971502717411
+
+#نحن_نوظّف #الأمن_السيبراني #أمن_الذكاء_الاصطناعي #تكنوفا`
   }
 ];
 
 let current = 0;
+let lang = 'en';
+
+function setLang(l) {
+  lang = l;
+  document.body.classList.toggle('rtl', l === 'ar');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-ar').classList.toggle('active', l === 'ar');
+  
+  const isAr = l === 'ar';
+  document.documentElement.lang = isAr ? 'ar' : 'en';
+  document.getElementById('lang-lbl').textContent = isAr ? 'اللغة / Language:' : 'Language / اللغة:';
+  document.getElementById('brand-name').textContent = isAr ? 'تكنوفا — منشورات التوظيف' : 'Technova — Hiring posts';
+  document.getElementById('brand-sub').textContent = isAr ? '١٣ دورًا · جاهزة لـ LinkedIn · انقر على دور أو تصفح بالأسهم' : '13 roles · LinkedIn-ready · Click a role or browse with arrows';
+  
+  buildTabs();
+  buildCards();
+  show(current);
+}
 
 function buildTabs() {
   const tc = document.getElementById('tabs');
-  posts.forEach((p, i) => {
+  tc.innerHTML = '';
+  const isAr = lang === 'ar';
+  
+  data.forEach((p, i) => {
     const btn = document.createElement('button');
-    btn.className = 'tab' + (i === 0 ? ' active' : '');
-    btn.textContent = p.badge;
+    btn.className = 'tab' + (i === current ? ' active' : '');
+    btn.textContent = isAr ? p.badge_ar : p.badge_en;
     btn.onclick = () => show(i);
     tc.appendChild(btn);
   });
@@ -447,28 +793,38 @@ function buildTabs() {
 
 function buildCards() {
   const cc = document.getElementById('cards');
-  posts.forEach((p, i) => {
+  cc.innerHTML = '';
+  const isAr = lang === 'ar';
+  
+  data.forEach((p, i) => {
     const card = document.createElement('div');
-    card.className = 'card' + (i === 0 ? ' visible' : '');
+    card.className = 'card' + (i === current ? ' visible' : '');
     card.id = 'card-' + i;
+    
+    const title = isAr ? p.title_ar : p.title_en;
+    const dept = isAr ? p.dept_ar : p.dept_en;
+    const badge = isAr ? p.badge_ar : p.badge_en;
+    const body = isAr ? p.ar : p.en;
+    const copyTxt = isAr ? 'نسخ المنشور ↗' : 'Copy post ↗';
+    const prevTxt = isAr ? '← السابق' : '← Prev';
+    const nextTxt = isAr ? 'التالي →' : 'Next →';
+    
     card.innerHTML = `
       <div class="card-head">
         <div>
-          <div class="job-title">${p.title}</div>
-          <div class="dept">${p.dept}</div>
+          <div class="job-title">${title}</div>
+          <div class="dept">${dept}</div>
         </div>
-        <span class="role-badge">${p.badge}</span>
+        <span class="role-badge">${badge}</span>
       </div>
-      <div class="post-body" id="body-${i}">${p.body}</div>
+      <div class="post-body" id="body-${i}">${body}</div>
       <div class="actions">
-        <button class="btn" onclick="copyPost(${i}, this)">Copy post </button>
-        <button class="btn" onclick="sendPrompt('Adapt the ${p.title} hiring post for Instagram (shorter, more visual, emoji-heavy)')">Instagram version </button>
-        <button class="btn" onclick="sendPrompt('Translate the ${p.title} hiring post to Arabic (MSA, Gulf-appropriate tone)')">Arabic version </button>
+        <button class="btn" onclick="copyPost(${i}, this)">${copyTxt}</button>
       </div>
       <div class="nav">
-        <button class="nav-btn" onclick="show(${i > 0 ? i-1 : posts.length-1})">← Prev</button>
-        <span class="counter">${i+1} / ${posts.length}</span>
-        <button class="nav-btn" onclick="show(${i < posts.length-1 ? i+1 : 0})">Next →</button>
+        <button class="nav-btn" onclick="show(${i > 0 ? i-1 : data.length-1})">${prevTxt}</button>
+        <span class="counter">${i+1} / ${data.length}</span>
+        <button class="nav-btn" onclick="show(${i < data.length-1 ? i+1 : 0})">${nextTxt}</button>
       </div>
     `;
     cc.appendChild(card);
@@ -482,17 +838,19 @@ function show(idx) {
 }
 
 function copyPost(idx, btn) {
-  navigator.clipboard.writeText(posts[idx].body).then(() => {
-    btn.textContent = 'Copied!';
+  const isAr = lang === 'ar';
+  const text = isAr ? data[idx].ar : data[idx].en;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = isAr ? 'تم النسخ ✓' : 'Copied ✓';
     btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'Copy post '; btn.classList.remove('copied'); }, 2000);
+    setTimeout(() => { 
+      btn.textContent = isAr ? 'نسخ المنشور ↗' : 'Copy post ↗'; 
+      btn.classList.remove('copied'); 
+    }, 2000);
   });
 }
 
-function sendPrompt(promptText) {
-  alert("Prompt generated:\n\n" + promptText);
-}
-
+// Initial render
 buildTabs();
 buildCards();
 </script>
