@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/technova_hiring_posts.html"
+    }
+  ]
+}
